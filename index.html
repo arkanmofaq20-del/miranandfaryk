@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>داوەتنامەی میران و فەریک</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+            font-family: 'Noto Naskh Arabic', serif; 
+        }
+        body { 
+            background-color: #f7f3eb; 
+            color: #333; 
+            text-align: center; 
+            overflow-x: hidden; 
+        }
+
+        .card-container { 
+            max-width: 420px; 
+            margin: 0 auto; 
+            background: #fffdf9; 
+            min-height: 100vh; 
+            position: relative; 
+            border-left: 2px solid #d4af37; 
+            border-right: 2px solid #d4af37; 
+            box-shadow: 0 0 30px rgba(0,0,0,0.1); 
+            overflow: hidden; 
+        }
+
+        /* Cover Screen */
+        .envelope-screen { 
+            position: fixed; 
+            top: 0; 
+            left: 0;
+            width: 100%; 
+            height: 100vh; 
+            background: #1a1a1a; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            z-index: 999; 
+            cursor: pointer; 
+            transition: opacity 0.5s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .envelope-card { 
+            width: 270px; 
+            height: 170px; 
+            background: linear-gradient(135deg, #e0c88d, #b3934d); 
+            border-radius: 12px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            border: 2px solid #f2e3b6; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); 
+        }
+        .seal-btn { 
+            width: 65px; 
+            height: 65px; 
+            background: radial-gradient(circle, #ffe396, #8a641a); 
+            border-radius: 50%; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            color: white; 
+            font-family: 'Amiri', serif; 
+            font-size: 22px; 
+            font-weight: bold; 
+            border: 2px solid #fff; 
+        }
+
+        /* Main Content */
+        .content { 
+            display: none; 
+            padding: 30px 20px 50px 20px; 
+        }
+
+        .names { 
+            font-family: 'Amiri', serif; 
+            font-size: 36px; 
+            color: #997426; 
+            font-weight: 700; 
+            margin: 15px 0 10px 0; 
+        }
+        .arch-card { 
+            border: 2px solid #d4af37; 
+            border-top-left-radius: 120px; 
+            border-top-right-radius: 120px; 
+            padding: 30px 15px 25px 15px; 
+            background: #faf6ee; 
+            margin: 20px 0; 
+        }
+
+        /* Interactive Date Cards */
+        .date-section { margin: 25px 0; }
+        .date-cards { display: flex; justify-content: center; gap: 8px; margin-top: 15px; }
+        
+        .date-card { 
+            width: 90px; 
+            height: 100px; 
+            background: #fff; 
+            border: 2px solid #d4af37; 
+            border-radius: 12px; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            cursor: pointer; 
+            position: relative; 
+            overflow: hidden; 
+        }
+        .card-cover { 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: linear-gradient(135deg, #d4af37, #997426); 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            font-size: 18px; 
+            color: #fff; 
+            transition: transform 0.4s ease; 
+        }
+        .date-card.opened .card-cover { 
+            transform: translateY(-100%); 
+        }
+        
+        .card-val { font-size: 24px; font-weight: bold; color: #222; }
+        .card-lbl { font-size: 11px; color: #997426; font-weight: bold; margin-top: 2px; }
+
+        /* Kurdish Dress Box */
+        .kurdish-box { 
+            background: #faf6ee; 
+            border: 2px solid #d4af37; 
+            border-radius: 16px; 
+            padding: 25px 15px 20px 15px; 
+            margin: 25px 0; 
+            position: relative; 
+        }
+        .kurdish-badge { 
+            background: #997426; 
+            color: white; 
+            font-size: 11px; 
+            font-weight: bold;
+            padding: 4px 14px; 
+            border-radius: 15px; 
+            position: absolute; 
+            top: -12px; 
+            left: 50%; 
+            transform: translateX(-50%); 
+        }
+
+        .kurdish-img {
+            width: 100%;
+            max-width: 230px;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid #d4af37;
+            margin: 10px 0 12px 0;
+        }
+
+        /* Timeline */
+        .timeline-item { 
+            background: #faf6ee; 
+            border: 1px solid #ebdcb8; 
+            border-right: 4px solid #997426; 
+            padding: 10px 12px; 
+            border-radius: 8px; 
+            margin-bottom: 8px; 
+            display: flex; 
+            justify-content: space-between; 
+            font-size: 13px;
+        }
+
+        /* Button */
+        .btn-gold { 
+            display: block; 
+            background: linear-gradient(135deg, #d4af37, #8a641a); 
+            color: white; 
+            text-decoration: none; 
+            padding: 12px; 
+            border-radius: 20px; 
+            font-size: 13px; 
+            font-weight: bold; 
+            margin-top: 20px; 
+        }
+    </style>
+</head>
+<body>
+
+<audio id="weddingAudio" src="AudioCutter_زفة_لا_اله_الا_الله___حسين_الجسمي___بدون_حقوق(256k).mp3" preload="none"></audio>
+
+<div class="card-container">
+
+    <div class="envelope-screen" id="envScreen" onclick="showMainCard()">
+        <div class="envelope-card">
+            <div class="seal-btn">M & F</div>
+        </div>
+        <p style="color: #d4af37; margin-top: 20px; font-size: 13px;">✨ بۆ کردنەوەی داوەتنامەکە کلیک بکە ✨</p>
+    </div>
+
+    <div class="content" id="mainContent">
+        <p style="font-size: 12px; color: #8a641a; margin-bottom: 10px;">بە ناوی خودای بەخشندە و میهرەبان</p>
+        
+        <div class="arch-card">
+            <p style="font-size: 12px; color: #666;">بە خۆشەویستییەوە بانگێشتکراون بۆ ئاهەنگی هاوسەرگیری</p>
+
+            <p style="font-size: 12px; color: #777; line-height: 1.8; font-family: 'Amiri', serif; margin-top: 10px;">
+                « وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً »
+            </p>
+
+            <h1 class="names">میران 🤍 فەریک</h1>
+        </div>
+
+        <div class="date-section">
+            <h3 style="color: #997426; font-size: 15px;">بەرواری ئاهەنگ</h3>
+            <h2 style="font-size: 11px; color: #888; margin-top: 3px; margin-bottom: 8px;">👇 بۆ بینین لە کارتەکان بدە</h2>
+            
+            <div class="date-cards">
+                <div class="date-card" onclick="this.classList.add('opened')">
+                    <div class="card-cover">🔒</div>
+                    <span class="card-val">03</span>
+                    <span class="card-lbl">ڕۆژ</span>
+                </div>
+
+                <div class="date-card" onclick="this.classList.add('opened')">
+                    <div class="card-cover">🔒</div>
+                    <span class="card-val">09</span>
+                    <span class="card-lbl">مانگ</span>
+                </div>
+
+                <div class="date-card" onclick="this.classList.add('opened')">
+                    <div class="card-cover">🔒</div>
+                    <span class="card-val">2026</span>
+                    <span class="card-lbl">ساڵ</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="kurdish-box">
+            <div class="kurdish-badge">کۆد و ستایل</div>
+            <img src="kurdish_dress.png.png" alt="جلوبەرگی کوردی" class="kurdish-img">
+            <p style="font-size: 13px; color: #4a4a4a; line-height: 1.6;">
+                جوانیمان بە ئامادەبوونی ئێوە تەواو دەبێت<br>
+                <strong style="color: #997426; font-size: 14px; display: inline-block; margin-top: 5px;">✨ تکایە بە جلوبەرگی ڕەسەنی کوردییەوە بەشدار ببن ✨</strong>
+            </p>
+        </div>
+
+        <div style="margin: 20px 0;">
+            <h3 style="color: #997426; font-size: 14px; margin-bottom: 10px; text-align: center;">کاتەکانی بەرنامە</h3>
+            <div class="timeline-item">
+                <span>پێشوازیکردن لە میوانان</span>
+                <span style="font-weight: bold; color: #997426;">07:30ی ئێوارە</span>
+            </div>
+            <div class="timeline-item">
+                <span>هاتنی بووک و زاوا</span>
+                <span style="font-weight: bold; color: #997426;">08:00ی شەو</span>
+            </div>
+            <div class="timeline-item">
+                <span>دەستپێکی ئاهەنگ و هەڵپەرکێ</span>
+                <span style="font-weight: bold; color: #997426;">08:20ی شەو</span>
+            </div>
+        </div>
+
+        <a href="https://maps.app.goo.gl/e98maEF8o5bGEbcq6" target="_blank" class="btn-gold">📍 بینینی شوێنی ئاهەنگ لەسەر نەخشە</a>
+    </div>
+</div>
+
+<script>
+    function showMainCard() {
+        // ١. دەستبەجێ ڕاستەوخۆ بەرگی زەرفەکە بشارەوە
+        var env = document.getElementById('envScreen');
+        var main = document.getElementById('mainContent');
+        
+        env.style.display = 'none';
+        main.style.display = 'block';
+
+        // ٢. هەوڵدان بۆ لێدانی دەنگەکە
+        var audio = document.getElementById('weddingAudio');
+        if (audio) {
+            audio.play().catch(function(err) {
+                console.log("Audio not played automatically");
+            });
+        }
+    }
+</script>
+
+</body>
+</html>
